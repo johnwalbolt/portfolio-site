@@ -1,7 +1,6 @@
 // Starting point for the rebuilt site.
 
 const TITLE_SIZE = '48pt' // 64px
-const SUBHEAD_SIZE = '18pt' // 24px
 
 export default function Home() {
   return (
@@ -16,16 +15,9 @@ export default function Home() {
         John Walbolt
       </h1>
 
-      <p
-        className="mt-5 max-w-[30ch] text-center font-serif leading-[1.25] text-[#222222]"
-        style={{ fontSize: SUBHEAD_SIZE }}
-      >
-        A new portfolio is on the way.
-      </p>
-
       <a
         href="mailto:johnwalbolt@gmail.com"
-        className="mt-10 font-sans text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-[#F40014]"
+        className="mt-6 font-sans text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-[#F40014]"
       >
         johnwalbolt@gmail.com
       </a>
