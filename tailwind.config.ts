@@ -19,7 +19,7 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
-        display: ['var(--font-bebas)', 'Impact', 'sans-serif'],
+        display: ['var(--font-creato)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         serif: ['var(--font-playfair)', 'Georgia', 'serif'],
       },
       fontSize: {

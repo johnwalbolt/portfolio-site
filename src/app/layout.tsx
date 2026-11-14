@@ -5,9 +5,13 @@ import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
-const bebasKai = localFont({
-  src: '../fonts/BebasKai.otf',
-  variable: '--font-bebas',
+const creatoDisplay = localFont({
+  src: [
+    { path: '../fonts/CreatoDisplay-Regular.otf', weight: '400', style: 'normal' },
+    { path: '../fonts/CreatoDisplay-Medium.otf', weight: '500', style: 'normal' },
+    { path: '../fonts/CreatoDisplay-Bold.otf', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-creato',
   display: 'swap',
 })
 
@@ -32,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${bebasKai.variable} ${playfairDisplay.variable}`}
+      className={`${inter.variable} ${creatoDisplay.variable} ${playfairDisplay.variable}`}
     >
       <body className="font-sans antialiased">{children}</body>
     </html>
