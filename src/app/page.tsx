@@ -1,15 +1,20 @@
-const TITLE_SIZE = "48pt"; // 64px
+// 48pt (64px) stays the ceiling, so the title is unchanged on desktop; below
+// that it scales with the viewport so the name holds one line instead of
+// breaking. The middle term is derived, not guessed: "John Walbolt" in this
+// face at this tracking measures 5.52x its font size, and the narrowest
+// common viewport (390px) leaves 342px between the 24px gutters. 14.4vw puts
+// the name at 310px there — inside that box, with margin for a narrower
+// phone. It reaches the 64px ceiling at 445px and holds there upward.
+const TITLE_SIZE = "clamp(40px, 14.4vw, 64px)";
 const BODY_SIZE = "14pt"; // 18.67px
 
 // Contrast against the white page, by the WCAG formula:
 //   #222222  15.9:1 — passes AA and AAA
-//   #444444   9.7:1 — passes AA and AAA
 //   #757575   4.61:1 — passes AA for normal-size text (4.5:1 floor)
 // The body is normal-size text at any of these sizes: the 18pt threshold that
 // would relax the requirement to 3:1 is above where it sits, so 4.5:1 is the
 // bar that applies. Dropping the colour any lighter than #757575 breaks it.
 const NAME_COLOR = "#222222";
-const ROLE_COLOR = "#444444";
 const BODY_COLOR = "#757575";
 
 // SF Pro is not redistributable, so it is not bundled — it is reached through
@@ -33,16 +38,16 @@ export default function Home() {
     // room to breathe on a small screen.
     <main className="flex min-h-screen w-full flex-col items-center justify-center px-6 py-24 sm:px-12 md:px-20 lg:px-32 xl:px-40">
       <div className="w-full max-w-[500px]">
-        {/* The two lines carry different colours, so each needs its own
-          element — a <br /> alone cannot be styled. They stay inside one
-          <h1> so the heading remains a single node to assistive tech. */}
         <h1
-          style={{ fontFamily: SF_PRO, fontSize: TITLE_SIZE, fontWeight: 600 }}
+          style={{
+            fontFamily: SF_PRO,
+            fontSize: TITLE_SIZE,
+            fontWeight: 600,
+            color: NAME_COLOR,
+          }}
           className="leading-[1.1] tracking-[-0.02em]"
         >
-          <span style={{ color: NAME_COLOR }}>John Walbolt</span>
-          <br />
-          <span style={{ color: ROLE_COLOR }}>Designer</span>
+          John Walbolt
         </h1>
 
         {/* Same family as the title, at regular weight — the heading is the
