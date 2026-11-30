@@ -1,26 +1,90 @@
-// Starting point for the rebuilt site.
+const TITLE_SIZE = "48pt"; // 64px
+const BODY_SIZE = "14pt"; // 18.67px
 
-const TITLE_SIZE = '48pt' // 64px
+// Contrast against the white page, by the WCAG formula:
+//   #222222  15.9:1 — passes AA and AAA
+//   #444444   9.7:1 — passes AA and AAA
+//   #757575   4.61:1 — passes AA for normal-size text (4.5:1 floor)
+// The body is normal-size text at any of these sizes: the 18pt threshold that
+// would relax the requirement to 3:1 is above where it sits, so 4.5:1 is the
+// bar that applies. Dropping the colour any lighter than #757575 breaks it.
+const NAME_COLOR = "#222222";
+const ROLE_COLOR = "#444444";
+const BODY_COLOR = "#757575";
+
+// SF Pro is not redistributable, so it is not bundled — it is reached through
+// locally installed copies. The named families lead: measuring rendered text
+// showed `-apple-system` resolving identically to a bogus family here, while
+// "SF Pro Display" and "SF Pro Text" both resolve to real, distinct faces, so
+// relying on the keyword alone would have silently fallen back. Display is the
+// optical size Apple intends above 20pt, which is where this title sits.
+// `system-ui` and `-apple-system` stay as backstops for Apple devices that
+// expose SF only through those; non-Apple visitors land on sans-serif.
+const SF_PRO =
+  '"SF Pro Display", "SF Pro Text", "SF Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif';
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center px-6 py-24">
-      {/* Gradient runs red -> orange. Both stops clear 3:1 against white,
-          which is the WCAG AA bar for text this size; brighter oranges
-          (#FF6A00 and up) drop below it. */}
-      <h1
-        className="bg-gradient-to-r from-[#F40014] to-[#FF4E00] bg-clip-text text-center font-display font-medium leading-[1.1] tracking-tight text-transparent"
-        style={{ fontSize: TITLE_SIZE }}
-      >
-        John Walbolt
-      </h1>
+    // Single column, centred on the page both ways. The content sits in a
+    // 500px block that is itself centred, rather than each line being
+    // centre-aligned: the text keeps its flush left edge, which holds the
+    // title, body and email on one axis instead of three ragged ones.
+    // The horizontal padding scales with the viewport so the block still has
+    // room to breathe on a small screen.
+    <main className="flex min-h-screen w-full flex-col items-center justify-center px-6 py-24 sm:px-12 md:px-20 lg:px-32 xl:px-40">
+      <div className="w-full max-w-[500px]">
+        {/* The two lines carry different colours, so each needs its own
+          element — a <br /> alone cannot be styled. They stay inside one
+          <h1> so the heading remains a single node to assistive tech. */}
+        <h1
+          style={{ fontFamily: SF_PRO, fontSize: TITLE_SIZE, fontWeight: 600 }}
+          className="leading-[1.1] tracking-[-0.02em]"
+        >
+          <span style={{ color: NAME_COLOR }}>John Walbolt</span>
+          <br />
+          <span style={{ color: ROLE_COLOR }}>Designer</span>
+        </h1>
 
-      <a
-        href="mailto:johnwalbolt@gmail.com"
-        className="mt-6 font-sans text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-[#F40014]"
-      >
-        johnwalbolt@gmail.com
-      </a>
+        {/* Same family as the title, at regular weight — the heading is the
+          only thing asked to be semibold. The measure is held by the 500px
+          wrapper above, which keeps the line at ~65 characters instead of
+          running the full width of the screen. */}
+        <p
+          style={{
+            fontFamily: SF_PRO,
+            fontSize: BODY_SIZE,
+            fontWeight: 400,
+            color: BODY_COLOR,
+          }}
+          className="mt-10 leading-[1.55]"
+        >
+          I specialize in using user research and analytics to make
+          data-informed design decisions. I&rsquo;ve worked across industries,
+          solo and a part of large cross-functional teams. My founder-led mobile
+          apps have passed 1 million downloads on the App Store.
+        </p>
+
+        {/* The address is a mailto link, not plain text — a visitor who wants
+          to reach you should not have to select and copy it. The label stays
+          outside the anchor so only the address itself is the target. */}
+        <p
+          style={{
+            fontFamily: SF_PRO,
+            fontSize: BODY_SIZE,
+            fontWeight: 400,
+            color: BODY_COLOR,
+          }}
+          className="mt-6 leading-[1.55]"
+        >
+          Email:{" "}
+          <a
+            href="mailto:JohnWalbolt@gmail.com"
+            className="underline underline-offset-4 transition-colors hover:text-[#222222]"
+          >
+            JohnWalbolt@gmail.com
+          </a>
+        </p>
+      </div>
     </main>
-  )
+  );
 }
