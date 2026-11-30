@@ -58,10 +58,11 @@ export default function Home() {
           }}
           className="mt-10 leading-[1.55]"
         >
-          I specialize in using user research and analytics to make
-          data-informed design decisions. I&rsquo;ve worked across industries,
-          solo and a part of large cross-functional teams. My founder-led mobile
-          apps have passed 1 million downloads on the App Store.
+          My founder-led mobile apps have passed 1 million downloads on the App
+          Store, and I continue to work on my own digital project while helping
+          clients with theirs. I specialize in using user research and analytics
+          to make data-informed design and product decisions. Some key metrics I
+          focus on are activation, retention, and download-to-paid.
         </p>
 
         {/* The address is a mailto link, not plain text — a visitor who wants
