@@ -5,8 +5,8 @@
 // common viewport (390px) leaves 342px between the 24px gutters. 14.4vw puts
 // the name at 310px there — inside that box, with margin for a narrower
 // phone. It reaches the 64px ceiling at 445px and holds there upward.
-const TITLE_SIZE = "clamp(40px, 14.4vw, 64px)";
-const BODY_SIZE = "14pt"; // 18.67px
+const TITLE_SIZE = 'clamp(40px, 14.4vw, 64px)'
+const BODY_SIZE = '14pt' // 18.67px
 
 // Contrast against the white page, by the WCAG formula:
 //   #222222  15.9:1 — passes AA and AAA
@@ -14,8 +14,8 @@ const BODY_SIZE = "14pt"; // 18.67px
 // The body is normal-size text at any of these sizes: the 18pt threshold that
 // would relax the requirement to 3:1 is above where it sits, so 4.5:1 is the
 // bar that applies. Dropping the colour any lighter than #757575 breaks it.
-const NAME_COLOR = "#222222";
-const BODY_COLOR = "#757575";
+const NAME_COLOR = '#222222'
+const BODY_COLOR = '#757575'
 
 // SF Pro is not redistributable, so it is not bundled — it is reached through
 // locally installed copies. The named families lead: measuring rendered text
@@ -26,7 +26,7 @@ const BODY_COLOR = "#757575";
 // `system-ui` and `-apple-system` stay as backstops for Apple devices that
 // expose SF only through those; non-Apple visitors land on sans-serif.
 const SF_PRO =
-  '"SF Pro Display", "SF Pro Text", "SF Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif';
+  '"SF Pro Display", "SF Pro Text", "SF Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
 
 export default function Home() {
   return (
@@ -36,7 +36,11 @@ export default function Home() {
     // title, body and email on one axis instead of three ragged ones.
     // The horizontal padding scales with the viewport so the block still has
     // room to breathe on a small screen.
-    <main className="flex min-h-screen w-full flex-col items-center justify-center px-6 py-24 sm:px-12 md:px-20 lg:px-32 xl:px-40">
+    // On a phone the block is anchored near the top rather than centred: on a
+    // 390x844 screen, centring put 214px of empty space above the name, which
+    // pushed the copy toward the fold for no gain. From sm up there is enough
+    // height that centring reads as deliberate, so it comes back.
+    <main className="flex min-h-screen w-full flex-col items-center justify-start px-6 pb-16 pt-20 sm:justify-center sm:px-12 sm:py-24 md:px-20 lg:px-32 xl:px-40">
       <div className="w-full max-w-[500px]">
         <h1
           style={{
@@ -63,11 +67,11 @@ export default function Home() {
           }}
           className="mt-10 leading-[1.55]"
         >
-          My founder-led mobile apps have passed 1 million downloads on the App
-          Store, and I continue to work on my own digital project while helping
-          clients with theirs. I specialize in using user research and analytics
-          to make data-informed design and product decisions. Some key metrics I
-          focus on are activation, retention, and download-to-paid conversion.
+          My founder-led mobile apps have passed 1 million downloads on the App Store, and
+          I continue to work on my own digital project while helping clients with theirs.
+          I specialize in using user research and analytics to make data-informed design
+          and product decisions. Some key metrics I focus on are activation, retention,
+          and download-to-paid conversion.
         </p>
 
         {/* The address is a mailto link, not plain text — a visitor who wants
@@ -82,7 +86,7 @@ export default function Home() {
           }}
           className="mt-6 leading-[1.55]"
         >
-          Email:{" "}
+          Email:{' '}
           <a
             href="mailto:JohnWalbolt@gmail.com"
             className="underline underline-offset-4 transition-colors hover:text-[#222222]"
@@ -92,5 +96,5 @@ export default function Home() {
         </p>
       </div>
     </main>
-  );
+  )
 }
