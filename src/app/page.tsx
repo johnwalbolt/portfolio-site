@@ -67,7 +67,7 @@ export default function Home() {
           Store, and I continue to work on my own digital project while helping
           clients with theirs. I specialize in using user research and analytics
           to make data-informed design and product decisions. Some key metrics I
-          focus on are activation, retention, and download-to-paid.
+          focus on are activation, retention, and download-to-paid conversion.
         </p>
 
         {/* The address is a mailto link, not plain text — a visitor who wants
