@@ -24,7 +24,7 @@ const playfairDisplay = Playfair_Display({
 export const metadata: Metadata = {
   title: 'John Walbolt',
   description:
-    'My founder-led mobile apps have passed 1 million downloads on the App Store, and I continue to work on my own digital project while helping clients with theirs. I specialize in using user research and analytics to make data-informed design and product decisions. Some key metrics I focus on are activation, retention, and download-to-paid conversion.',
+    'My mobile apps have passed 1 million downloads on the App Store, and I continue to work on my own digital project while helping clients with theirs. I specialize in using user research and analytics to make data-informed design and product decisions. Some key metrics I focus on are activation, retention, and download-to-paid conversion.',
   // Both tab sizes are declared so the browser picks one rather than
   // downscaling the 32px mark, which blurs the W. The Apple icon is its own
   // file at 180px: the previous setup pointed iOS at the 32px favicon, which
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'John Walbolt',
     description:
-      'My founder-led mobile apps have passed 1 million downloads on the App Store, and I continue to work on my own digital project while helping clients with theirs. I specialize in using user research and analytics to make data-informed design and product decisions. Some key metrics I focus on are activation, retention, and download-to-paid conversion.',
+      'My mobile apps have passed 1 million downloads on the App Store, and I continue to work on my own digital project while helping clients with theirs. I specialize in using user research and analytics to make data-informed design and product decisions. Some key metrics I focus on are activation, retention, and download-to-paid conversion.',
     type: 'website',
   },
 }
