@@ -65,7 +65,7 @@ export default function Home() {
             fontWeight: 400,
             color: BODY_COLOR,
           }}
-          className="mt-10 leading-[1.55]"
+          className="mt-6 leading-[1.55]"
         >
           My mobile apps have passed 1 million downloads on the App Store, and I continue
           to work on my own digital project while helping clients with theirs. I
