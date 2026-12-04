@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -22,6 +22,14 @@ export const metadata: Metadata = {
       'My mobile apps have passed 1 million downloads on the App Store, and I continue to work on my own digital project while helping clients with theirs. I specialize in using user research and analytics to make data-informed design and product decisions. Some key metrics I focus on are activation, retention, and download-to-paid conversion.',
     type: 'website',
   },
+}
+
+// Paints the mobile browser chrome to match the page ground. Without it the
+// address bar stays light while the page is dark, which reads as a bug on a
+// phone. This is a separate `viewport` export, not a metadata field: Next 14
+// moved themeColor out of `metadata` and warns if it is set there.
+export const viewport: Viewport = {
+  themeColor: '#222222',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

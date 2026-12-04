@@ -7,14 +7,27 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Tells the browser the page is dark, so native scrollbars, form
+       controls and the overscroll area render dark instead of flashing
+       white past the end of the page. */
+    color-scheme: dark;
   }
 
+  /* The page ground. #222222 is a dark charcoal rather than black, and it
+     is the colour the type used to be set in, so the palette inverts around
+     its own axis. The text colours and their contrast ratios live in
+     page.tsx, next to the constants they apply to. */
   body {
-    @apply bg-white text-primary;
+    @apply bg-[#222222] text-[#F5F5F5];
   }
 
+  /* Inverted along with everything else. The previous rule tinted the
+     selection with the accent blue, which measures 3.08:1 against this
+     background and fails AA; a light block with dark text is legible and
+     matches the rest of the inversion. */
   ::selection {
-    @apply bg-accent/10 text-accent;
+    background: #f5f5f5;
+    color: #222222;
   }
 }
 

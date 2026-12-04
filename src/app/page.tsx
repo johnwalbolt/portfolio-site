@@ -8,14 +8,22 @@
 const TITLE_SIZE = 'clamp(40px, 14.4vw, 64px)'
 const BODY_SIZE = '14pt' // 18.67px
 
-// Contrast against the white page, by the WCAG formula:
-//   #222222  15.9:1 — passes AA and AAA
-//   #757575   4.61:1 — passes AA for normal-size text (4.5:1 floor)
+// Contrast against the #222222 page (set on body in globals.css), by the
+// WCAG formula:
+//   #F5F5F5  14.59:1 — passes AA and AAA
+//   #A8A8A8   6.69:1 — passes AA comfortably, just short of AAA (7.0:1)
 // The body is normal-size text at any of these sizes: the 18pt threshold that
 // would relax the requirement to 3:1 is above where it sits, so 4.5:1 is the
-// bar that applies. Dropping the colour any lighter than #757575 breaks it.
-const NAME_COLOR = '#222222'
-const BODY_COLOR = '#757575'
+// bar that applies. #898989 is the darkest grey that still clears it here;
+// the body sits well clear of that floor on purpose. Inverting the old
+// light-theme body grey literally would have landed near the 4.5:1 edge, and
+// light-on-dark text is harder to read at a given ratio than dark-on-light —
+// thin strokes bloom against the dark ground — so the dark theme is set with
+// more contrast than its light counterpart, not the same amount.
+// The title is #F5F5F5 rather than pure white for the same reason: at 15.9:1
+// white glares, and dropping a few points costs nothing legible.
+const NAME_COLOR = '#F5F5F5'
+const BODY_COLOR = '#A8A8A8'
 
 // SF Pro is not redistributable, so it is not bundled — it is reached through
 // locally installed copies. The named families lead: measuring rendered text
@@ -89,7 +97,7 @@ export default function Home() {
           Email:{' '}
           <a
             href="mailto:JohnWalbolt@gmail.com"
-            className="underline underline-offset-4 transition-colors hover:text-[#222222]"
+            className="underline underline-offset-4 transition-colors hover:text-[#F5F5F5]"
           >
             JohnWalbolt@gmail.com
           </a>
