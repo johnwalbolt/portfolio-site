@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 // phone. This is a separate `viewport` export, not a metadata field: Next 14
 // moved themeColor out of `metadata` and warns if it is set there.
 export const viewport: Viewport = {
-  themeColor: '#222222',
+  themeColor: '#161616',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

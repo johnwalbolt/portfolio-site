@@ -13,12 +13,10 @@
     color-scheme: dark;
   }
 
-  /* The page ground. #222222 is a dark charcoal rather than black, and it
-     is the colour the type used to be set in, so the palette inverts around
-     its own axis. The text colours and their contrast ratios live in
-     page.tsx, next to the constants they apply to. */
+  /* The page ground: a deeper charcoal, still short of black. Dropping from
+     #222222 lifts the body copy from 6.69:1 to 7.61:1, which clears AAA. */
   body {
-    @apply bg-[#222222] text-[#F5F5F5];
+    @apply bg-[#161616] text-[#F5F5F5];
   }
 
   /* Inverted along with everything else. The previous rule tinted the
@@ -27,7 +25,41 @@
      matches the rest of the inversion. */
   ::selection {
     background: #f5f5f5;
-    color: #222222;
+    color: #161616;
+  }
+}
+
+/* The name is painted with a radial gradient clipped to the glyphs: a golden
+   core falling off to near-white. GradientName.tsx moves --grad-x/--grad-y to
+   follow the pointer; everything else about it is here.
+
+   Contrast on #161616 -- #E9C46A 10.83:1, #F5F5F5 16.60:1. Both clear AAA
+   even at body size, so every point along the gradient is well inside the
+   bar, not just the pale end. */
+.name-gradient {
+  /* The resting position, used before the pointer has moved, when the script
+     has not run, and whenever reduced motion is asked for. */
+  --grad-x: 50%;
+  --grad-y: 50%;
+  /* Also the fallback colour: without a plain `color` here, a browser that
+     skips the @supports block below would paint the text with no fill at
+     all and the name would simply be missing. */
+  color: #f5f5f5;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .name-gradient {
+    /* The radius is in em, so it tracks the fluid title size instead of
+       swamping the shorter name on a phone. */
+    background-image: radial-gradient(
+      circle 4.5em at var(--grad-x) var(--grad-y),
+      #e9c46a 0%,
+      #f5f5f5 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
   }
 }
 

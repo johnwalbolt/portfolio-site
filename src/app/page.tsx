@@ -1,3 +1,5 @@
+import GradientName from '@/components/GradientName'
+
 // 48pt (64px) stays the ceiling, so the title is unchanged on desktop; below
 // that it scales with the viewport so the name holds one line instead of
 // breaking. The middle term is derived, not guessed: "John Walbolt" in this
@@ -8,10 +10,13 @@
 const TITLE_SIZE = 'clamp(40px, 14.4vw, 64px)'
 const BODY_SIZE = '14pt' // 18.67px
 
-// Contrast against the #222222 page (set on body in globals.css), by the
+// Contrast against the #161616 page (set on body in globals.css), by the
 // WCAG formula:
-//   #F5F5F5  14.59:1 — passes AA and AAA
-//   #A8A8A8   6.69:1 — passes AA comfortably, just short of AAA (7.0:1)
+//   #A8A8A8   7.61:1 — body and email; passes AA and AAA
+// The name is not a flat colour any more: it is painted with a pointer-
+// following gradient running #E9C46A (10.83:1) to #F5F5F5 (16.60:1), both
+// defined in the .name-gradient rule in globals.css. Both ends clear AAA
+// even at body size, so no point along it is the weak link.
 // The body is normal-size text at any of these sizes: the 18pt threshold that
 // would relax the requirement to 3:1 is above where it sits, so 4.5:1 is the
 // bar that applies. #898989 is the darkest grey that still clears it here;
@@ -22,7 +27,6 @@ const BODY_SIZE = '14pt' // 18.67px
 // more contrast than its light counterpart, not the same amount.
 // The title is #F5F5F5 rather than pure white for the same reason: at 15.9:1
 // white glares, and dropping a few points costs nothing legible.
-const NAME_COLOR = '#F5F5F5'
 const BODY_COLOR = '#A8A8A8'
 
 // SF Pro is not redistributable, so it is not bundled — it is reached through
@@ -50,17 +54,19 @@ export default function Home() {
     // height that centring reads as deliberate, so it comes back.
     <main className="flex min-h-screen w-full flex-col items-center justify-start px-6 pb-16 pt-20 sm:justify-center sm:px-12 sm:py-24 md:px-20 lg:px-32 xl:px-40">
       <div className="w-full max-w-[500px]">
-        <h1
+        {/* No `color` in this style object on purpose: an inline colour would
+          outrank the `color: transparent` that lets the clipped gradient
+          show through, and the name would render flat. */}
+        <GradientName
           style={{
             fontFamily: SF_PRO,
             fontSize: TITLE_SIZE,
             fontWeight: 600,
-            color: NAME_COLOR,
           }}
-          className="leading-[1.1] tracking-[-0.02em]"
+          className="name-gradient leading-[1.1] tracking-[-0.02em]"
         >
           John Walbolt
-        </h1>
+        </GradientName>
 
         {/* Same family as the title, at regular weight — the heading is the
           only thing asked to be semibold. The measure is held by the 500px
