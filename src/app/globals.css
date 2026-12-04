@@ -29,38 +29,72 @@
   }
 }
 
-/* The name is painted with a radial gradient clipped to the glyphs: a golden
-   core falling off to near-white. GradientName.tsx moves --grad-x/--grad-y to
-   follow the pointer; everything else about it is here.
+/* Every [data-spotlight] element is painted with a radial gradient clipped to
+   its glyphs: a golden core falling off to that element's own resting colour.
+   Spotlight.tsx moves --grad-x/--grad-y as the pointer moves.
 
-   Contrast on #161616 -- #E9C46A 10.83:1, #F5F5F5 16.60:1. Both clear AAA
-   even at body size, so every point along the gradient is well inside the
-   bar, not just the pale end. */
-.name-gradient {
-  /* The resting position, used before the pointer has moved, when the script
-     has not run, and whenever reduced motion is asked for. */
+   Each element carries its own gradient, but they are all centred on the same
+   absolute point, so the gold reads as one light source crossing the page
+   rather than as a separate highlight sitting inside every paragraph. Giving
+   each its own --spotlight-base is what keeps the name brighter than the body
+   copy; a single background clipped across the whole block would force them
+   to share one colour and flatten that hierarchy.
+
+   Contrast on #161616 -- gold #E9C46A 10.83:1, #F5F5F5 16.60:1,
+   #A8A8A8 7.61:1. Every colour along every sweep clears AAA even at body
+   size, so no point in any gradient is the weak link. */
+.spotlight-root {
+  /* One radius for all targets, so the pool is a single consistent size
+     instead of scaling per element -- in em it would have been 288px on the
+     title and only 84px on the body copy. */
+  --spotlight-radius: clamp(150px, 26vw, 280px);
+}
+
+[data-spotlight] {
+  /* The resting centre, used before the pointer moves and when no script
+     runs. Spotlight.tsx replaces it with the block's centre on mount. */
   --grad-x: 50%;
   --grad-y: 50%;
-  /* Also the fallback colour: without a plain `color` here, a browser that
-     skips the @supports block below would paint the text with no fill at
-     all and the name would simply be missing. */
-  color: #f5f5f5;
+  /* Also the fallback fill: without a plain `color` here, a browser that
+     skips the @supports block below would paint the text with no fill at all
+     and the copy would simply be missing. */
+  color: var(--spotlight-base);
+}
+
+.spotlight-bright {
+  --spotlight-base: #f5f5f5;
+}
+
+.spotlight-muted {
+  --spotlight-base: #a8a8a8;
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  .name-gradient {
-    /* The radius is in em, so it tracks the fluid title size instead of
-       swamping the shorter name on a phone. */
+  [data-spotlight] {
     background-image: radial-gradient(
-      circle 4.5em at var(--grad-x) var(--grad-y),
+      circle var(--spotlight-radius, 280px) at var(--grad-x) var(--grad-y),
       #e9c46a 0%,
-      #f5f5f5 100%
+      var(--spotlight-base) 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
   }
+}
+
+/* The underline has to be coloured explicitly. It otherwise follows `color`,
+   which is transparent while the gradient is painting the glyphs, so the link
+   would lose its underline entirely. Hover lifts the link's own resting
+   colour rather than setting `color`, which -webkit-text-fill-color would
+   override and which would therefore do nothing visible. */
+a[data-spotlight] {
+  text-decoration-color: #a8a8a8;
+}
+
+a[data-spotlight]:hover {
+  --spotlight-base: #f5f5f5;
+  text-decoration-color: #f5f5f5;
 }
 
 @layer components {

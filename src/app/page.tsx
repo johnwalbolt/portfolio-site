@@ -1,4 +1,4 @@
-import GradientName from '@/components/GradientName'
+import Spotlight from '@/components/Spotlight'
 
 // 48pt (64px) stays the ceiling, so the title is unchanged on desktop; below
 // that it scales with the viewport so the name holds one line instead of
@@ -10,24 +10,22 @@ import GradientName from '@/components/GradientName'
 const TITLE_SIZE = 'clamp(40px, 14.4vw, 64px)'
 const BODY_SIZE = '14pt' // 18.67px
 
-// Contrast against the #161616 page (set on body in globals.css), by the
-// WCAG formula:
-//   #A8A8A8   7.61:1 — body and email; passes AA and AAA
-// The name is not a flat colour any more: it is painted with a pointer-
-// following gradient running #E9C46A (10.83:1) to #F5F5F5 (16.60:1), both
-// defined in the .name-gradient rule in globals.css. Both ends clear AAA
-// even at body size, so no point along it is the weak link.
-// The body is normal-size text at any of these sizes: the 18pt threshold that
-// would relax the requirement to 3:1 is above where it sits, so 4.5:1 is the
-// bar that applies. #898989 is the darkest grey that still clears it here;
-// the body sits well clear of that floor on purpose. Inverting the old
-// light-theme body grey literally would have landed near the 4.5:1 edge, and
-// light-on-dark text is harder to read at a given ratio than dark-on-light —
-// thin strokes bloom against the dark ground — so the dark theme is set with
-// more contrast than its light counterpart, not the same amount.
-// The title is #F5F5F5 rather than pure white for the same reason: at 15.9:1
-// white glares, and dropping a few points costs nothing legible.
-const BODY_COLOR = '#A8A8A8'
+// No flat text colours are left here. Every piece of copy is painted with a
+// pointer-following gradient, defined by the [data-spotlight] rules in
+// globals.css: an #E9C46A core (10.83:1 on this ground) falling off to the
+// element's own resting colour — #F5F5F5 (16.60:1) for the name, #A8A8A8
+// (7.61:1) for the body and email.
+//
+// Every colour along every sweep clears AAA even at body size, so no point in
+// any gradient is the weak link. That margin is deliberate: light-on-dark text
+// is harder to read at a given ratio than dark-on-light, because thin strokes
+// bloom against the dark ground, so this theme is set with more contrast than
+// its light predecessor rather than the same amount. The gold is the floor of
+// every sweep and it sits far above the 4.5:1 bar.
+//
+// The spotlight-* classes below pick which resting colour applies. Setting
+// `color` inline here instead would outrank the transparent fill the clipped
+// gradient needs, and silently flatten it back to solid.
 
 // SF Pro is not redistributable, so it is not bundled — it is reached through
 // locally installed copies. The named families lead: measuring rendered text
@@ -53,33 +51,34 @@ export default function Home() {
     // pushed the copy toward the fold for no gain. From sm up there is enough
     // height that centring reads as deliberate, so it comes back.
     <main className="flex min-h-screen w-full flex-col items-center justify-start px-6 pb-16 pt-20 sm:justify-center sm:px-12 sm:py-24 md:px-20 lg:px-32 xl:px-40">
-      <div className="w-full max-w-[500px]">
+      <Spotlight className="spotlight-root w-full max-w-[500px]">
         {/* No `color` in this style object on purpose: an inline colour would
           outrank the `color: transparent` that lets the clipped gradient
           show through, and the name would render flat. */}
-        <GradientName
+        <h1
+          data-spotlight
           style={{
             fontFamily: SF_PRO,
             fontSize: TITLE_SIZE,
             fontWeight: 600,
           }}
-          className="name-gradient leading-[1.1] tracking-[-0.02em]"
+          className="spotlight-bright leading-[1.1] tracking-[-0.02em]"
         >
           John Walbolt
-        </GradientName>
+        </h1>
 
         {/* Same family as the title, at regular weight — the heading is the
           only thing asked to be semibold. The measure is held by the 500px
           wrapper above, which keeps the line at ~65 characters instead of
           running the full width of the screen. */}
         <p
+          data-spotlight
           style={{
             fontFamily: SF_PRO,
             fontSize: BODY_SIZE,
             fontWeight: 400,
-            color: BODY_COLOR,
           }}
-          className="mt-6 leading-[1.55]"
+          className="spotlight-muted mt-6 leading-[1.55]"
         >
           My mobile apps have passed 1 million downloads on the App Store, and I continue
           to work on my own digital project while helping clients with theirs. I
@@ -92,23 +91,24 @@ export default function Home() {
           to reach you should not have to select and copy it. The label stays
           outside the anchor so only the address itself is the target. */}
         <p
+          data-spotlight
           style={{
             fontFamily: SF_PRO,
             fontSize: BODY_SIZE,
             fontWeight: 400,
-            color: BODY_COLOR,
           }}
-          className="mt-6 leading-[1.55]"
+          className="spotlight-muted mt-6 leading-[1.55]"
         >
           Email:{' '}
           <a
+            data-spotlight
             href="mailto:JohnWalbolt@gmail.com"
-            className="underline underline-offset-4 transition-colors hover:text-[#F5F5F5]"
+            className="spotlight-muted underline underline-offset-4 transition-colors"
           >
             JohnWalbolt@gmail.com
           </a>
         </p>
-      </div>
+      </Spotlight>
     </main>
   )
 }
