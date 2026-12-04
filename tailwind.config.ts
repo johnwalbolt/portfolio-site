@@ -17,10 +17,15 @@ const config: Config = {
         border: '#e5e5e5',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // No var(--font-*) here any more. Those custom properties came from
+        // the Next font loaders in layout.tsx, and an undefined var() makes
+        // the whole font-family declaration invalid at computed-value time
+        // rather than falling through to the next family -- which dropped
+        // Preflight's `html { font-family: ... }` to the browser default
+        // serif (measured: Times). The `display` and `serif` entries went
+        // with them; nothing used font-display or font-serif.
+        sans: ['ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
-        display: ['var(--font-creato)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
       },
       fontSize: {
         'display-lg': ['4.5rem', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
